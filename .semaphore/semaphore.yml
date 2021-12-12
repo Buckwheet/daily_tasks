@@ -8,8 +8,19 @@ blocks:
   - name: 'Block #1'
     task:
       jobs:
-        - name: 'Job #1'
+        - name: checkout codebase
           commands:
             - checkout
+        - name: download rewards util
+          commands:
+            - 'curl -s https://api.github.com/repos/ondreian/rewards.cr/releases/latest \'
+            - '              | grep browser_download_url \'
+            - '              | grep rewards \'
+            - '              | cut -d ''"'' -f 4 \'
+            - '              | wget -qi - \'
+            - '              && chmod +x rewards'
+        - name: login characters
+          commands:
+            - ./rewards ~/accounts.csv
       secrets:
         - name: accounts.csv
