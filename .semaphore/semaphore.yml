@@ -17,7 +17,7 @@ blocks:
               curl -s https://api.github.com/repos/ondreian/rewards.cr/releases/latest \
               | grep browser_download_url \
               | grep rewards \
-              | cut -d ''"'' -f 4 \
+              | cut -d '"' -f 4 \
               | wget -qi - \
               && chmod +x rewards
   - name: claim rewards
