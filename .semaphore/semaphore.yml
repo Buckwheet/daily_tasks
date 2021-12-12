@@ -5,7 +5,7 @@ agent:
     type: e1-standard-2
     os_image: ubuntu2004
 blocks:
-  - name: 'Block #1'
+  - name: setup utils
     task:
       jobs:
         - name: checkout codebase
@@ -19,8 +19,11 @@ blocks:
             - '              | cut -d ''"'' -f 4 \'
             - '              | wget -qi - \'
             - '              && chmod +x rewards'
+  - name: claim rewards
+    task:
+      secrets:
+        - name: accounts.csv
+      jobs:
         - name: login characters
           commands:
             - ./rewards ~/accounts.csv
-      secrets:
-        - name: accounts.csv
