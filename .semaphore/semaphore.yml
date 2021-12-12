@@ -5,13 +5,12 @@ agent:
     type: e1-standard-2
     os_image: ubuntu2004
 blocks:
-  - name: setup utils
+  - name: claim rewards
     task:
+      secrets:
+        - name: accounts.csv
       jobs:
-        - name: checkout codebase
-          commands:
-            - checkout
-        - name: download rewards util
+        - name: login characters
           commands:
             - | 
               curl -s https://api.github.com/repos/ondreian/rewards.cr/releases/latest \
@@ -20,11 +19,4 @@ blocks:
               | cut -d '"' -f 4 \
               | wget -qi - \
               && chmod +x rewards
-  - name: claim rewards
-    task:
-      secrets:
-        - name: accounts.csv
-      jobs:
-        - name: login characters
-          commands:
             - ./rewards ~/accounts.csv
