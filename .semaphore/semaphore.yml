@@ -5,7 +5,7 @@ agent:
     type: e1-standard-2
     os_image: ubuntu2004
 blocks:
-  - name: claim rewards
+  - name: claim character rewards
     task:
       secrets:
         - name: accounts.csv
@@ -20,3 +20,12 @@ blocks:
               | wget -qi - \
               && chmod +x rewards
             - ./rewards ~/accounts.csv
+  - name: claim account rewards
+    task:
+      secrets:
+        - name: accounts.csv
+      jobs:
+        - name: login accounts
+          commands:
+            - bundle install
+            -  ./play_net/rewards.rb ~/accounts.csv
