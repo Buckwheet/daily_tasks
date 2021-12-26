@@ -1,0 +1,15 @@
+Aurillia:
+  trueshotarrows: 
+    command: rub my black quiver
+    ok: "now feels heavier"
+    fail: "feel it pulse weakly"
+Equisturgis:
+  runepouch: 
+    command: rub my black pouch
+    ok: "pouch grow heavier"
+    fail: "splutters and fades away"
+Equisturgis:
+  runepouch: 
+    command: rub my dark pouch
+    ok: "pouch grow heavier"
+    fail: "splutters and fades away"
