@@ -14,7 +14,7 @@ blocks:
           commands:
             - checkout
             - bundle install
-            -  ./play_net/rewards.rb ~/accounts.csv
+            - ./play_net/rewards.rb ~/accounts.csv
   - name: claim character rewards
     task:
       secrets:
@@ -22,7 +22,7 @@ blocks:
       jobs:
         - name: login characters
           commands:
-            - | 
+            - |
               curl -s https://api.github.com/repos/ondreian/rewards.cr/releases/latest \
               | grep browser_download_url \
               | grep rewards \
