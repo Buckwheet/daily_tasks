@@ -9,6 +9,7 @@ blocks:
     task:
       secrets:
         - name: accounts.csv
+        - name: entry.dat
       jobs:
         - name: login accounts
           commands:
